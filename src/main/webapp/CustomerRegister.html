@@ -1,0 +1,434 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LIPU ELECTRONICS - Customer Registration</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    padding: 35px 15px;
+    background: linear-gradient(135deg, #141e30, #243b55, #0877c9);
+}
+
+/* Main Container */
+
+.container {
+    width: 750px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 35px 40px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.30);
+    transition: 0.3s ease;
+}
+
+.container:hover {
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.38);
+    transform: translateY(-3px);
+}
+
+/* Header */
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    color: #0877c9;
+    font-size: 28px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.header .line {
+    width: 70px;
+    height: 4px;
+    background: #00b4d8;
+    border-radius: 5px;
+    margin: 0 auto 15px;
+}
+
+.header h2 {
+    color: #172b4d;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: #687789;
+    font-size: 14px;
+}
+
+/* Messages */
+
+.message {
+    display: none;
+    text-align: center;
+    padding: 13px;
+    margin-bottom: 22px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.success {
+    display: block;
+    color: #087b35;
+    background: #e0f8e8;
+    border: 1px solid #8edba5;
+}
+
+.error {
+    display: block;
+    color: #c62828;
+    background: #ffebee;
+    border: 1px solid #ef9a9a;
+}
+
+/* Form Layout */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 19px 22px;
+}
+
+.form-group {
+    margin-bottom: 2px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+/* Labels */
+
+label {
+    display: block;
+    color: #26384a;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+/* Inputs */
+
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+    background: #f8fafc;
+    transition: 0.3s ease;
+}
+
+input:focus, textarea:focus {
+    border-color: #0877c9;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(8, 119, 201, 0.13);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #929cab;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+/* Register Button */
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 25px;
+    background: linear-gradient(90deg, #0877c9, #00a6d6);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background: linear-gradient(90deg, #0755a8, #0877c9);
+    transform: translateY(-3px);
+    box-shadow: 0 7px 15px rgba(8, 119, 201, 0.30);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* Login Link */
+
+.login {
+    text-align: center;
+    margin-top: 25px;
+    color: #526174;
+    font-size: 14px;
+}
+
+.login a {
+    color: #0877c9;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.login a:hover {
+    color: #003b85;
+    text-decoration: underline;
+}
+
+/* Footer */
+
+.footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #8995a3;
+    font-size: 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 20px 12px;
+    }
+
+    .container {
+        padding: 28px 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .header h2 {
+        font-size: 21px;
+    }
+}
+
+</style>
+
+<script>
+
+window.onload = function() {
+
+    const params = new URLSearchParams(window.location.search);
+    const message = document.getElementById("message");
+
+    if (params.get("success") === "1") {
+
+        message.textContent = "Registration Successful!";
+        message.className = "message success";
+
+    }
+
+    if (params.get("error") === "1") {
+
+        message.textContent =
+            "Registration Failed! Please check your details.";
+
+        message.className = "message error";
+
+    }
+
+};
+
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+
+    <div class="header">
+
+        <h1>LIPU ELECTRONICS</h1>
+
+        <div class="line"></div>
+
+        <h2>Customer Registration</h2>
+
+        <p>Create your account and start shopping with us</p>
+
+    </div>
+
+
+    <!-- Message -->
+
+    <div id="message" class="message"></div>
+
+
+    <!-- Registration Form -->
+
+    <form action="customerRegister" method="post">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text"
+                       id="username"
+                       name="username"
+                       placeholder="Enter username"
+                       maxlength="50"
+                       required>
+            </div>
+
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password"
+                       id="password"
+                       name="password"
+                       placeholder="Minimum 8 characters"
+                       minlength="8"
+                       maxlength="100"
+                       required>
+            </div>
+
+
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text"
+                       id="name"
+                       name="name"
+                       placeholder="Enter full name"
+                       maxlength="50"
+                       required>
+            </div>
+
+
+            <div class="form-group">
+                <label for="dob">Date of Birth</label>
+                <input type="date"
+                       id="dob"
+                       name="dob"
+                       required>
+            </div>
+
+
+            <div class="form-group">
+                <label for="mobile">Mobile Number</label>
+                <input type="text"
+                       id="mobile"
+                       name="mobile"
+                       pattern="[0-9]{10}"
+                       maxlength="10"
+                       placeholder="10 digit mobile number"
+                       required>
+            </div>
+
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email"
+                       id="email"
+                       name="email"
+                       maxlength="100"
+                       placeholder="Enter email address"
+                       required>
+            </div>
+
+
+            <div class="form-group full">
+                <label for="address">Address</label>
+                <textarea id="address"
+                          name="address"
+                          rows="3"
+                          maxlength="200"
+                          placeholder="Enter your complete address"
+                          required></textarea>
+            </div>
+
+
+            <div class="form-group">
+                <label for="aadhaar">Aadhaar Number</label>
+                <input type="text"
+                       id="aadhaar"
+                       name="aadhaar"
+                       pattern="[0-9]{12}"
+                       maxlength="12"
+                       placeholder="12 digit Aadhaar number"
+                       required>
+            </div>
+
+
+            <div class="form-group">
+                <label for="pan">PAN Number</label>
+                <input type="text"
+                       id="pan"
+                       name="pan"
+                       pattern="[A-Z]{5}[0-9]{4}[A-Z]"
+                       maxlength="10"
+                       placeholder="ABCDE1234F"
+                       required>
+            </div>
+
+        </div>
+
+
+        <button type="submit">Create My Account</button>
+
+    </form>
+
+
+    <!-- Login Link -->
+
+    <div class="login">
+
+        Already registered?
+
+        <a href="CustomerLogin.html">Login Here</a>
+
+    </div>
+
+
+    <!-- Footer -->
+
+    <div class="footer">
+
+        © 2026 LIPU ELECTRONICS. All Rights Reserved.
+
+    </div>
+
+</div>
+
+</body>
+</html>

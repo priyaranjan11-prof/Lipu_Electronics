@@ -1,0 +1,43 @@
+package com.servlet;
+
+import java.io.IOException;
+import java.util.ArrayList;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
+
+import com.bean.CustomerBean;
+import com.bean.ProductBean;
+import com.dao.ViewCustomerProductDAO;
+
+@WebServlet("/viewCustomerProducts")
+public class ViewCustomerProductsServlet extends HttpServlet {
+
+    private static final long serialVersionUID = 1L;
+
+    protected void doGet(HttpServletRequest req, HttpServletResponse res)
+            throws ServletException, IOException {
+
+        HttpSession session = req.getSession(false);
+
+        if (session == null ||
+            session.getAttribute("customer") == null) {
+
+            res.sendRedirect("CustomerLogin.html");
+            return;
+        }
+
+        ViewCustomerProductDAO dao = new ViewCustomerProductDAO();
+
+        ArrayList<ProductBean> productList = dao.viewProducts();
+
+        req.setAttribute("productList", productList);
+
+        req.getRequestDispatcher("CustomerProducts.jsp")
+           .forward(req, res);
+    }
+}

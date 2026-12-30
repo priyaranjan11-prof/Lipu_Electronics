@@ -1,0 +1,8 @@
+# Compiled class files and Eclipse build output
+build/
+*.class
+
+# Logs and OS metadata
+*.log
+.DS_Store
+Thumbs.db

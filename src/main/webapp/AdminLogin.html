@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LIPU ELECTRONICS - Admin Login</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #141e30, #243b55, #0077b6);
+    padding: 20px;
+}
+
+/* Login Container */
+.login-container {
+    width: 410px;
+    max-width: 100%;
+    background: #ffffff;
+    padding: 40px 35px;
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.login-container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+}
+
+/* Brand */
+.brand {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.brand h1 {
+    color: #0877c9;
+    font-size: 28px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.brand .line {
+    width: 65px;
+    height: 4px;
+    background: #00b4d8;
+    margin: 0 auto 15px;
+    border-radius: 5px;
+}
+
+.brand p {
+    color: #687789;
+    font-size: 15px;
+}
+
+/* Heading */
+h2 {
+    text-align: center;
+    color: #172b4d;
+    font-size: 23px;
+    margin-bottom: 25px;
+}
+
+/* Error Message */
+.error {
+    color: #dc3545;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* Form */
+.form-group {
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    margin-bottom: 9px;
+    color: #26384a;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    font-size: 15px;
+    background: #f8fafc;
+    transition: border 0.3s, box-shadow 0.3s;
+}
+
+input:focus {
+    border-color: #0877c9;
+    box-shadow: 0 0 0 3px rgba(8, 119, 201, 0.15);
+    background: white;
+}
+
+/* Login Button */
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+    background: linear-gradient(90deg, #0877c9, #00a6d6);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 15px rgba(8, 119, 201, 0.3);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #8995a3;
+    font-size: 12px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .login-container {
+        padding: 30px 22px;
+    }
+
+    .brand h1 {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="brand">
+        <h1>LIPU ELECTRONICS</h1>
+        <div class="line"></div>
+        <p>Your One-Stop Electronics Shopping Store</p>
+    </div>
+
+    <h2>Admin Login Portal</h2>
+
+    <div id="errorMessage" class="error"></div>
+
+    <form action="adminLogin" method="post">
+
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Enter your username"
+                autocomplete="username"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required>
+        </div>
+
+        <button type="submit">Login to Admin Panel</button>
+
+    </form>
+
+    <div class="footer">
+        &copy; 2026 LIPU ELECTRONICS. All Rights Reserved.
+    </div>
+
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+if (params.get("error") === "invalid") {
+    document.getElementById("errorMessage").textContent =
+        "Invalid username or password!";
+}
+</script>
+
+</body>
+</html>

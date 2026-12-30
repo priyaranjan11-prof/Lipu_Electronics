@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LIPU ELECTRONICS - Add Product</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #dceaff, #edf5ff, #c5ddff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+/* Main container */
+.container {
+    width: 650px;
+    max-width: 100%;
+    background: white;
+    padding: 35px 40px;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(0, 65, 150, 0.20);
+    border: 1px solid #d5e5ff;
+    transition: 0.3s ease;
+}
+
+.container:hover {
+    box-shadow: 0 18px 45px rgba(0, 65, 150, 0.28);
+    transform: translateY(-3px);
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    color: #0755bd;
+    font-size: 29px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.header .line {
+    width: 75px;
+    height: 4px;
+    background: #1685ed;
+    border-radius: 5px;
+    margin: auto;
+}
+
+.header h2 {
+    color: #123c80;
+    font-size: 25px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: #687789;
+    font-size: 15px;
+}
+
+/* Message */
+.message {
+    text-align: center;
+    padding: 13px;
+    margin-bottom: 22px;
+    border-radius: 8px;
+    font-weight: bold;
+    display: none;
+}
+
+.success {
+    display: block;
+    color: #087b35;
+    background: #d9f8e3;
+    border: 1px solid #83dfa0;
+}
+
+.error {
+    display: block;
+    color: #c62828;
+    background: #ffe0e0;
+    border: 1px solid #f3aaaa;
+}
+
+/* Form */
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    color: #172b4d;
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+    background: #f8fbff;
+    transition: 0.3s ease;
+}
+
+input:focus {
+    border-color: #0877d9;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(8, 119, 217, 0.12);
+}
+
+input::placeholder {
+    color: #929cab;
+}
+
+/* Add Product button */
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 10px;
+    background: linear-gradient(90deg, #1685ed, #0755c9);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background: linear-gradient(90deg, #0755c9, #003b9b);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(0, 80, 190, 0.25);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* Back link */
+.back {
+    display: block;
+    text-align: center;
+    margin-top: 25px;
+    color: #0755bd;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.back:hover {
+    color: #003b85;
+    text-decoration: underline;
+    transform: translateX(-3px);
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 28px;
+    color: #8995a3;
+    font-size: 12px;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    .container {
+        padding: 25px 20px;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .header h2 {
+        font-size: 21px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>LIPU ELECTRONICS</h1>
+        <div class="line"></div>
+        <h2>Add New Product</h2>
+        <p>Enter the details below to add a new product</p>
+    </div>
+
+    <div id="message" class="message"></div>
+
+    <form action="addProduct" method="post">
+
+        <div class="form-group">
+            <label for="pcode">Product Code</label>
+            <input type="text"
+                   id="pcode"
+                   name="pcode"
+                   placeholder="Enter product code"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="pname">Product Name</label>
+            <input type="text"
+                   id="pname"
+                   name="pname"
+                   placeholder="Enter product name"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="pcompany">Company</label>
+            <input type="text"
+                   id="pcompany"
+                   name="pcompany"
+                   placeholder="Enter company name"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="pprice">Price (₹)</label>
+            <input type="number"
+                   id="pprice"
+                   name="pprice"
+                   placeholder="Enter product price"
+                   min="0.01"
+                   step="0.01"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="pqty">Quantity</label>
+            <input type="number"
+                   id="pqty"
+                   name="pqty"
+                   placeholder="Enter quantity"
+                   min="0"
+                   step="1"
+                   required>
+        </div>
+
+        <button type="submit">+ Add Product</button>
+
+    </form>
+
+    <a href="AdminHome.jsp" class="back">
+        ← Back to Dashboard
+    </a>
+
+    <div class="footer">
+        © 2026 LIPU ELECTRONICS. All Rights Reserved.
+    </div>
+
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const message = document.getElementById("message");
+
+if (params.get("success") === "1") {
+    message.textContent = "Product Added Successfully!";
+    message.className = "message success";
+}
+
+if (params.get("error") === "1") {
+    message.textContent = "Product Not Added. Please Try Again!";
+    message.className = "message error";
+}
+</script>
+
+</body>
+</html>
